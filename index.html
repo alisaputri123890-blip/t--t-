@@ -1,0 +1,50 @@
+import time
+
+class PencernaanManusia:
+    def __init__(self, makanan):
+        self.makanan = makanan
+        self.status = "Utuh"
+
+    def mulut(self):
+        print(f"--- Mulut ---")
+        print(f"Mengunyah {self.makanan}...")
+        self.status = "Bolus (Lembut)"
+        time.sleep(1)
+        print("Makanan bercampur dengan enzim amilase.")
+
+    def kerongkongan(self):
+        print(f"\n--- Kerongkongan ---")
+        print("Gerak peristaltik mendorong makanan ke bawah...")
+        time.sleep(1)
+
+    def lambung(self):
+        print(f"\n--- Lambung ---")
+        print("Makanan diaduk dengan asam lambung (HCl)...")
+        self.status = "Kim (Bubur Cair)"
+        time.sleep(1)
+        print("Protein mulai dipecah.")
+
+    def usus_halus(self):
+        print(f"\n--- Usus Halus ---")
+        print("Penyerapaan nutrisi ke pembuluh darah...")
+        time.sleep(1)
+        print("Nutrisi telah diserap oleh tubuh.")
+
+    def usus_besar(self):
+        print(f"\n--- Usus Besar ---")
+        print("Penyerapan air dan pembentukan sisa makanan...")
+        self.status = "Feses"
+        time.sleep(1)
+
+    def proses_lengkap(self):
+        print(f"Memulai pencernaan: {self.makanan}")
+        self.mulut()
+        self.kerongkongan()
+        self.lambung()
+        self.usus_halus()
+        self.usus_besar()
+        print(f"\nProses Selesai. Bentuk akhir: {self.status}")
+
+# Menjalankan simulasi
+pencernaan = PencernaanManusia("Apel")
+pencernaan.proses_lengkap()
